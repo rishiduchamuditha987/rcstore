@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC Shopping Store</title>
+<style>
+:root{--n:#0f1f3d;--g:#16a34a;--g2:#128a3e;--s:#f4f7f5;--l:#e3e8e5;--r:#dc2626;--m:#5b6678}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--n);background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.w{max-width:1180px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--l)}nav .w{display:flex;align-items:center;gap:18px;height:62px}
+.logo{font-weight:800;font-size:20px;margin-right:auto}.logo b{color:var(--g)}nav a.l{font-weight:600;font-size:14px;color:var(--m)}nav a.l:hover{color:var(--n)}
+.ic{position:relative;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-size:20px}.ic:hover{background:var(--s)}
+.cnt{position:absolute;top:0;right:-2px;background:var(--g);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}.cnt:empty{display:none}
+.hero{text-align:center;padding:38px 0 20px}h1{margin:0 0 14px;font-size:clamp(26px,5vw,38px)}
+.sb{width:100%;max-width:620px;font-size:17px;padding:14px 20px;border:2px solid var(--l);border-radius:99px;outline:0}.sb:focus{border-color:var(--g)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}.chip{border:1px solid var(--l);background:#fff;padding:7px 15px;border-radius:99px;font:600 14px inherit;cursor:pointer}.chip.on{background:var(--n);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding-bottom:50px}
+.card{background:#fff;border:1px solid var(--l);border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0f1f3d1a}
+.im{position:relative;aspect-ratio:1;background:var(--s);overflow:hidden}.im img{width:100%;height:100%;object-fit:cover}.oos .im img{filter:grayscale(1) opacity(.6)}
+.bg{position:absolute;top:10px;left:10px;background:var(--r);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:8px}.bg.d{background:var(--g);left:auto;right:10px}
+.bd{padding:14px 16px 18px}.bd h3{margin:0 0 4px;font-size:16px}.mp{font-size:13px;color:var(--m)}.pr{font-size:13px;color:var(--m)}.pr b{display:block;font-size:22px;color:var(--n)}
+.st{font-size:13px;font-weight:600;color:var(--g2)}.st.o{color:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:12px 22px;font:700 16px inherit;cursor:pointer;background:var(--g);color:#fff}.btn:hover{background:var(--g2)}.btn:disabled{background:#c5ccd3}
+.btn.a{background:#fff;color:var(--n);border:2px solid var(--n)}.btn.x{background:var(--r)}.btn.s{padding:6px 13px;font-size:14px}.btn.wa{background:#25d366}
+.em{text-align:center;color:var(--m);padding:50px 0;grid-column:1/-1}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:26px 0 60px}.main{aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--s);border:1px solid var(--l)}.main img{width:100%;height:100%;object-fit:cover}
+.th{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.th img{width:66px;height:66px;object-fit:cover;border-radius:10px;border:2px solid var(--l);cursor:pointer}.th img.on{border-color:var(--g)}
+.big{font-size:34px;font-weight:800}.dc{background:var(--g);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;margin-left:8px}
+.vr{margin:16px 0}.vr label{font-weight:700;display:block;margin-bottom:7px}.opt{border:2px solid var(--l);background:#fff;padding:8px 16px;border-radius:10px;font:600 14px inherit;cursor:pointer;margin:0 8px 8px 0}.opt.on{border-color:var(--g);background:#16a34a14;color:var(--g2)}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--l);border-radius:12px;overflow:hidden}.qty button{width:40px;height:40px;border:0;background:var(--s);font-size:20px;cursor:pointer}.qty span{min-width:44px;text-align:center;font-weight:700}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.acts .btn{flex:1;min-width:140px}.ds{white-space:pre-wrap;color:#33415c}
+.cl{display:grid;grid-template-columns:86px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--l)}.cl img{width:86px;height:86px;object-fit:cover;border-radius:12px;background:var(--s)}.cl .r{text-align:right}.cl .rm{background:none;border:0;color:var(--r);cursor:pointer;font-weight:600}
+.tot{max-width:420px;margin:22px 0 0 auto;padding:18px;background:var(--s);border-radius:14px}.tot div{display:flex;justify-content:space-between;padding:4px 0}.tot .g{border-top:2px solid var(--n);margin-top:6px;padding-top:10px;font-size:20px;font-weight:800}
+.ov{position:fixed;inset:0;background:#0f1f3d99;display:grid;place-items:center;z-index:50;padding:16px;overflow:auto}.md{background:#fff;border-radius:18px;max-width:600px;width:100%;padding:24px;max-height:92vh;overflow:auto}
+.note{font-size:13px;background:#fff8e6;border:1px solid #f3dd9b;border-radius:10px;padding:10px 12px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--l);text-align:left;vertical-align:middle}th{background:var(--s)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n);color:#fff;padding:12px 20px;border-radius:12px;z-index:99;font-weight:600}.toast.bad{background:var(--r)}
+.f{margin-bottom:13px}.f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}.f input,.f textarea{width:100%;padding:10px 12px;border:2px solid var(--l);border-radius:10px;font:inherit}.f input:focus,.f textarea:focus{outline:0;border-color:var(--g)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lg{max-width:400px;margin:60px auto;padding:28px;border:1px solid var(--l);border-radius:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:22px 0}.stat{padding:18px;background:var(--s);border:1px solid var(--l);border-radius:14px}.stat b{font-size:30px;display:block}
+.tw{overflow-x:auto;border:1px solid var(--l);border-radius:14px;margin:14px 0 50px}.tw img{width:46px;height:46px;object-fit:cover;border-radius:8px}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#16a34a1a;color:var(--g2)}.pill.o{background:#dc26261a;color:var(--r)}
+.imgs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.imgs div{position:relative}.imgs img{width:72px;height:72px;object-fit:cover;border-radius:10px}.imgs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--r);color:#fff;cursor:pointer}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}.hd h2{margin:0}
+footer{border-top:1px solid var(--l);text-align:center;color:var(--m);padding:22px 0;font-size:14px}
+@media(max-width:720px){.pd{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.bd h3{font-size:14px}.pr b{font-size:18px}.two{grid-template-columns:1fr}.cl{grid-template-columns:68px 1fr}.cl img{width:68px;height:68px}.cl .r{grid-column:1/-1;text-align:left}nav .w{gap:10px}.logo{font-size:16px}}
+</style></head><body>
+<nav><div class="w"><a class="logo" href="#/">RC <b>Shopping</b> Store</a><a class="l" href="#/">Home</a><a class="l" href="#/products">All Products</a>
+<a class="ic" href="#/cart" aria-label="Cart">🛒<span class="cnt" id="cnt"></span></a><a class="ic" href="#/admin" aria-label="Admin">👤</a></div></nav>
+<main class="w" id="app"></main><footer>© RC Shopping Store · Orders are placed via WhatsApp</footer>
+<script>
+'use strict';
+const WA='94781389394',FEE=450,$=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'Rs. '+Number(n).toLocaleString('en-US');
+const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let db=rd('rc_db',{products:[],admin:null,next:1}),cart=rd('rc_cart',[]),q='',cat='';
+if(!db.admin)db.admin={u:'RCADMIN',salt:'rc7391f8684ba8fce4',h:'b1d6868046b1c3ee94e23b8c94d035aae043f3317693af63f11d7b3fc85859a3'};
+const saveDb=()=>{try{localStorage.setItem('rc_db',JSON.stringify(db));return true}catch{toast('Storage is full. Remove some images or products.',1);return false}};
+const saveCart=()=>{localStorage.setItem('rc_cart',JSON.stringify(cart));const n=cart.reduce((a,c)=>a+c.qty,0);$('#cnt').textContent=n||''};
+const P=id=>db.products.find(p=>p.id===id),inCart=id=>cart.filter(c=>c.id===id).reduce((a,c)=>a+c.qty,0);
+const disc=p=>p.mp>p.price?Math.round((1-p.price/p.mp)*100):0,optTxt=o=>Object.entries(o||{}).map(([k,v])=>k+': '+v).join(', ');
+function toast(m,b){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast'+(b?' bad':'');t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)}
+function tidy(){const u={};cart=cart.filter(c=>{const p=P(c.id);if(!p||!p.vars.every(v=>v.options.includes((c.opts||{})[v.name])))return false;const room=p.stock-(u[c.id]||0);if(room<=0)return false;c.qty=Math.max(1,Math.min(c.qty,room));u[c.id]=(u[c.id]||0)+c.qty;return true});saveCart()}
+const stT=p=>p.stock<=0?['o','Out of stock']:['',p.stock<=5?'Only '+p.stock+' left':'In stock ('+p.stock+' available)'];
+const card=p=>{const d=disc(p),[c,t]=stT(p);return `<a class="card ${p.stock?'':'oos'}" href="#/product/${p.id}"><div class="im"><img src="${esc(p.imgs[0]||'')}" alt="${esc(p.name)}">${p.stock?'':'<span class="bg">OUT OF STOCK</span>'}${d&&p.stock?`<span class="bg d">-${d}%</span>`:''}</div><div class="bd"><h3>${esc(p.name)}</h3>${p.mp>p.price?`<div class="mp">Market Price: <s>${rs(p.mp)}</s></div>`:''}<div class="pr">Our Price<b>${rs(p.price)}</b></div><div class="st ${c}">${t}</div></div></a>`};
+function home(hero){const cats=[...new Set(db.products.map(p=>p.cat).filter(Boolean))];
+app.innerHTML=`<section class="hero"><h1>${hero?'Find Your Product':'All Products'}</h1><input class="sb" id="s" type="search" placeholder="Search products by name..." value="${esc(q)}"></section><div class="chips" id="ch"></div><div class="grid" id="gr"></div>`;
+const draw=()=>{$('#ch').innerHTML=cats.length?['',...cats].map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${c?esc(c):'All'}</button>`).join(''):'';const k=q.trim().toLowerCase(),l=db.products.filter(p=>(!cat||p.cat===cat)&&p.name.toLowerCase().includes(k));$('#gr').innerHTML=l.length?l.map(card).join(''):`<div class="em">${db.products.length?'No products match your search.':'No products yet. Add products from the admin page.'}</div>`};
+draw();$('#s').oninput=e=>{q=e.target.value;draw()};app.onclick=e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;draw()}}}
+function product(id){const p=P(id);if(!p){app.innerHTML='<div class="em">Product not found. <a href="#/products"><b>Browse products</b></a></div>';app.onclick=null;return}
+const sel={};let qty=1;const d=disc(p),[sc,st]=stT(p);
+app.innerHTML=`<p><a href="#/products" style="color:var(--m);font-weight:600">← Back to products</a></p><div class="pd"><div><div class="main"><img id="mi" src="${esc(p.imgs[0]||'')}" alt=""></div>${p.imgs.length>1?`<div class="th">${p.imgs.map((u,i)=>`<img src="${esc(u)}" class="${i?'':'on'}" data-i="${i}">`).join('')}</div>`:''}</div>
+<div><h1 style="font-size:30px">${esc(p.name)}</h1>${p.mp>p.price?`<div class="mp">Market Price: <s>${rs(p.mp)}</s></div>`:''}<div><span class="big">${rs(p.price)}</span>${d?`<span class="dc">-${d}% OFF</span>`:''}</div>
+<div class="st ${sc}" style="margin:6px 0">${p.stock?st:'<span class="bg" style="position:static;display:inline-block">OUT OF STOCK</span>'}</div><p class="ds">${esc(p.desc)}</p>
+${p.vars.map((v,i)=>`<div class="vr"><label>${esc(v.name)}</label>${v.options.map(o=>`<button class="opt" data-v="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`).join('')}
+${p.stock?`<div class="vr"><label>Quantity</label><div class="qty"><button data-a="mn">−</button><span id="qv">1</span><button data-a="pl">+</button></div></div><div class="acts"><button class="btn a" data-a="add">Add to Cart</button><button class="btn" data-a="buy">Buy Now</button></div>`:'<div class="acts"><button class="btn" disabled>Out of Stock</button></div>'}</div></div>`;
+const need=()=>{for(const v of p.vars)if(!sel[v.name]){toast('Please select '+v.name,1);return false}return true},opts=()=>Object.fromEntries(p.vars.map(v=>[v.name,sel[v.name]]));
+app.onclick=e=>{const t=e.target.closest('img[data-i],.opt,[data-a]');if(!t)return;
+if(t.dataset.i!=null){$('#mi').src=p.imgs[t.dataset.i];app.querySelectorAll('.th img').forEach(i=>i.classList.toggle('on',i===t));return}
+if(t.classList.contains('opt')){sel[p.vars[t.dataset.v].name]=t.dataset.o;t.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o===t));return}
+const a=t.dataset.a;if(a==='mn'){qty=Math.max(1,qty-1);$('#qv').textContent=qty}
+if(a==='pl'){if(qty>=p.stock)toast('Only '+p.stock+' available in stock',1);else{qty++;$('#qv').textContent=qty}}
+if(a==='add'){if(!need())return;if(inCart(p.id)+qty>p.stock)return toast('Only '+p.stock+' in stock ('+inCart(p.id)+' already in your cart)',1);const o=opts(),k=JSON.stringify(o),x=cart.find(c=>c.id===p.id&&JSON.stringify(c.opts)===k);x?x.qty+=qty:cart.push({id:p.id,qty,opts:o});saveCart();toast('Added to cart ✓')}
+if(a==='buy'){if(!need())return;summary([{id:p.id,qty,opts:opts()}])}}}
+function cartPage(){if(!cart.length){app.innerHTML='<div class="em" style="padding:70px 0"><h2>Your cart is empty</h2><a class="btn" href="#/products">Start Shopping</a></div>';app.onclick=null;return}
+const sub=cart.reduce((a,c)=>a+P(c.id).price*c.qty,0);
+app.innerHTML=`<h1 style="margin-top:26px">Shopping Cart</h1>${cart.map((c,i)=>{const p=P(c.id);return `<div class="cl"><img src="${esc(p.imgs[0]||'')}" alt=""><div><b><a href="#/product/${p.id}">${esc(p.name)}</a></b><br>${optTxt(c.opts)?`<small>${esc(optTxt(c.opts))}</small><br>`:''}<small>Unit price: ${rs(p.price)}</small></div><div class="r"><div class="qty"><button data-a="dec" data-i="${i}">−</button><span>${c.qty}</span><button data-a="inc" data-i="${i}">+</button></div><div><b>${rs(p.price*c.qty)}</b></div><button class="rm" data-a="del" data-i="${i}">Remove</button></div></div>`}).join('')}
+<div class="tot"><div><span>Subtotal</span><span>${rs(sub)}</span></div><div><span>Delivery Fee</span><span>${rs(FEE)}</span></div><div class="g"><span>Grand Total</span><span>${rs(sub+FEE)}</span></div></div>
+<div class="acts" style="justify-content:flex-end;margin-bottom:60px"><a class="btn a" href="#/products" style="flex:0 0 auto">Continue Shopping</a><button class="btn" data-a="out" style="flex:0 0 auto">Buy Now / Checkout</button></div>`;
+app.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,c=cart[t.dataset.i];
+if(a==='inc'){if(inCart(c.id)>=P(c.id).stock)return toast('Only '+P(c.id).stock+' available in stock',1);c.qty++}else if(a==='dec'){if(c.qty>1)c.qty--}else if(a==='del')cart.splice(t.dataset.i,1);else if(a==='out')return summary(cart.map(x=>({...x})));saveCart();cartPage()}}
+function summary(items){const u={},rows=[];for(const it of items){const p=P(it.id);u[it.id]=(u[it.id]||0)+it.qty;if(!p||p.stock<u[it.id]){toast('Sorry, not enough stock for "'+(p?p.name:'an item')+'".',1);return route()}rows.push({p,qty:it.qty,opts:it.opts})}
+const sub=rows.reduce((a,r)=>a+r.p.price*r.qty,0),total=sub+FEE;
+const msg='Hello RC Shopping Store!\n\nI would like to place an order.\n\nOrder Details:\n\n'+rows.map(r=>`Product: ${r.p.name}\n${optTxt(r.opts)?'Options: '+optTxt(r.opts)+'\n':''}Quantity: ${r.qty}\nUnit Price: ${rs(r.p.price)}\nSubtotal: ${rs(r.p.price*r.qty)}\n`).join('\n')+`\nTotal Product Amount: ${rs(sub)}\nDelivery Fee: ${rs(FEE)}\n\nGrand Total: ${rs(total)}\n\nPlease confirm my order.`;
+const o=document.createElement('div');o.className='ov';
+o.innerHTML=`<div class="md"><h2 style="margin-top:0">Order Summary</h2><table><tr><th>Item</th><th>Qty</th><th>Subtotal</th></tr>${rows.map(r=>`<tr><td><b>${esc(r.p.name)}</b>${optTxt(r.opts)?`<br><small>${esc(optTxt(r.opts))}</small>`:''}<br><small>${rs(r.p.price)} each</small></td><td>${r.qty}</td><td>${rs(r.p.price*r.qty)}</td></tr>`).join('')}</table>
+<div class="tot" style="margin:14px 0 0;max-width:none"><div><span>Total Product Amount</span><span>${rs(sub)}</span></div><div><span>Delivery Fee</span><span>${rs(FEE)}</span></div><div class="g"><span>Grand Total</span><span>${rs(total)}</span></div></div>
+<div class="note">Opening WhatsApp only sends your order request. Your order is <b>not confirmed</b> until RC Shopping Store replies to confirm it.</div>
+<div class="acts"><button class="btn a" id="cx">Back</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Send Order on WhatsApp</a></div></div>`;
+document.body.append(o);o.onclick=e=>{if(e.target===o||e.target.id==='cx')o.remove()}}
+/* ---------- ADMIN ---------- */
+const hashPw=async(pw,salt)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const isAdmin=()=>sessionStorage.getItem('rc_admin')==='1';
+async function adminPage(){
+if(!db.admin){app.innerHTML=`<div class="lg"><h2 style="margin-top:0">Create Admin Account</h2><p class="mp">First time setup. Choose your admin username and a strong password.</p><div class="f"><label>Username</label><input id="u"></div><div class="f"><label>Password (min 8 characters)</label><input id="p" type="password"></div><button class="btn" id="go" style="width:100%">Create Account</button></div>`;
+$('#go').onclick=async()=>{const u=$('#u').value.trim(),p=$('#p').value;if(!u||p.length<8)return toast('Enter a username and a password of 8+ characters',1);const salt=crypto.getRandomValues(new Uint32Array(4)).join('');db.admin={u,salt,h:await hashPw(p,salt)};saveDb();sessionStorage.setItem('rc_admin','1');adminPage()};return}
+if(!isAdmin()){app.innerHTML=`<div class="lg"><h2 style="margin-top:0">Admin Login</h2><div class="f"><label>Username</label><input id="u"></div><div class="f"><label>Password</label><input id="p" type="password"></div><button class="btn" id="go" style="width:100%">Log In</button></div>`;
+const go=async()=>{if($('#u').value.trim()===db.admin.u&&await hashPw($('#p').value,db.admin.salt)===db.admin.h){sessionStorage.setItem('rc_admin','1');adminPage()}else toast('Invalid username or password',1)};$('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};return}
+const pr=db.products,av=pr.filter(p=>p.stock>0).length,cn=new Set(pr.map(p=>p.cat).filter(Boolean)).size;
+app.innerHTML=`<div class="stats"><div class="stat"><b>${pr.length}</b>Total Products</div><div class="stat"><b>${av}</b>Available Products</div><div class="stat"><b>${pr.length-av}</b>Out of Stock Products</div><div class="stat"><b>${cn}</b>Total Categories</div></div>
+<div class="hd"><h2>Products</h2><span><button class="btn a s" data-a="bk">Download Backup</button> <button class="btn a s" data-a="lo">Log Out</button> <button class="btn" data-a="new">+ Add Product</button></span></div>
+<div class="tw"><table style="min-width:640px"><tr><th></th><th>Name</th><th>Category</th><th>Market</th><th>Our Price</th><th>Stock</th><th></th></tr>${pr.map(p=>`<tr><td><img src="${esc(p.imgs[0]||'')}" alt=""></td><td><b>${esc(p.name)}</b></td><td>${esc(p.cat)}</td><td>${rs(p.mp)}</td><td>${rs(p.price)}</td><td>${p.stock>0?`<span class="pill">${p.stock}</span>`:'<span class="pill o">OUT OF STOCK</span>'}</td><td style="white-space:nowrap"><button class="btn a s" data-e="${p.id}">Edit</button> <button class="btn x s" data-d="${p.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--m)">No products yet. Click "Add Product".</td></tr>'}</table></div>`;
+app.onclick=e=>{const t=e.target.closest('[data-a],[data-e],[data-d]');if(!t)return;
+if(t.dataset.a==='lo'){sessionStorage.removeItem('rc_admin');adminPage()}
+if(t.dataset.a==='new')form(null);if(t.dataset.e)form(P(+t.dataset.e));
+if(t.dataset.a==='bk'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='rc-store-backup.json';a.click()}
+if(t.dataset.d){const p=P(+t.dataset.d);if(confirm('Permanently delete "'+p.name+'"? This cannot be undone.')){db.products=db.products.filter(x=>x!==p);saveDb();toast('Product deleted');adminPage()}}}}
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const s=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.75))};i.src=r.result};r.readAsDataURL(f)});
+function form(p){let imgs=p?[...p.imgs]:[];const cats=[...new Set(db.products.map(x=>x.cat).filter(Boolean))];
+const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="md"><h2 style="margin-top:0">${p?'Edit Product':'Add Product'}</h2>
+<div class="f"><label>Product Images</label><input id="fi" type="file" accept="image/*" multiple><div class="imgs" id="im"></div></div>
+<div class="f"><label>Product Name</label><input id="nm" value="${esc(p?.name)}"></div>
+<div class="two"><div class="f"><label>Market Price (Rs.)</label><input id="mp" type="number" min="0" value="${p?p.mp:''}"></div><div class="f"><label>Our Selling Price (Rs.)</label><input id="pr" type="number" min="0" value="${p?p.price:''}"></div></div>
+<div class="two"><div class="f"><label>Available Stock</label><input id="st" type="number" min="0" step="1" value="${p?p.stock:0}"></div><div class="f"><label>Category</label><input id="ct" list="cl" value="${esc(p?.cat)}"><datalist id="cl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div></div>
+<div class="f"><label>Description</label><textarea id="ds" rows="4">${esc(p?.desc)}</textarea></div>
+<div class="f"><label>Variations (one per line)</label><textarea id="vr" rows="3" placeholder="Colour: Black, White&#10;Size: S, M, L">${esc((p?.vars||[]).map(v=>v.name+': '+v.options.join(', ')).join('\n'))}</textarea></div>
+<div class="acts"><button class="btn a" id="cx">Cancel</button><button class="btn" id="sv">${p?'Save Changes':'Add Product'}</button></div></div>`;
+document.body.append(o);const g=s=>o.querySelector(s),draw=()=>g('#im').innerHTML=imgs.map((u,i)=>`<div><img src="${u}"><button data-r="${i}">×</button></div>`).join('');draw();
+g('#im').onclick=e=>{const b=e.target.closest('[data-r]');if(b){imgs.splice(b.dataset.r,1);draw()}};
+g('#fi').onchange=async e=>{for(const f of e.target.files){try{imgs.push(await shrink(f));draw()}catch{toast('Could not read '+f.name,1)}}e.target.value=''};
+g('#cx').onclick=()=>o.remove();
+g('#sv').onclick=()=>{const name=g('#nm').value.trim(),price=+g('#pr').value;if(!name)return toast('Product name is required',1);if(g('#pr').value===''||price<0)return toast('Enter a valid selling price',1);
+const vars=g('#vr').value.split('\n').map(l=>{const i=l.indexOf(':');return i>0?{name:l.slice(0,i).trim(),options:l.slice(i+1).split(',').map(s=>s.trim()).filter(Boolean)}:null}).filter(v=>v&&v.options.length);
+const d={name,price,mp:g('#mp').value===''?price:Math.max(0,+g('#mp').value),stock:Math.max(0,Math.floor(+g('#st').value||0)),cat:g('#ct').value.trim(),desc:g('#ds').value,imgs,vars},bak=JSON.stringify(db);
+if(p)Object.assign(p,d);else db.products.unshift({id:db.next++,...d});
+if(!saveDb()){db=JSON.parse(bak);return}o.remove();toast(p?'Product updated':'Product added');adminPage()}}
+function route(){const[,a,b]=(location.hash.slice(1)||'/').split('/');window.scrollTo(0,0);tidy();
+if(a==='product')product(+b);else if(a==='cart')cartPage();else if(a==='admin')adminPage();else home(!a)}
+addEventListener('hashchange',route);route();
+</script></body></html>
